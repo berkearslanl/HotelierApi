@@ -1,0 +1,603 @@
+﻿@model List<RapidApiConsume.Models.BookingApiLocationSearchViewModel>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Şehir Arama";
+    var result = Model?.FirstOrDefault();
+    var hasResult = result != null && !string.IsNullOrEmpty(result.dest_id);
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Şehir · Dest ID Arama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #06070d;
+            --surface: #0d0f1a;
+            --card: #111320;
+            --border: rgba(255,255,255,0.08);
+            --accent: #6c63ff;
+            --accent2: #a78bfa;
+            --glow: rgba(108,99,255,0.2);
+            --green: #10b981;
+            --green-bg: rgba(16,185,129,0.08);
+            --green-br: rgba(16,185,129,0.25);
+            --white: #e8eaf2;
+            --mid: #5a5f78;
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── ANIMATED BG ── */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+            /* grid */
+            .bg-layer::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-image: linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+                background-size: 56px 56px;
+            }
+
+            /* radial glow */
+            .bg-layer::after {
+                content: '';
+                position: absolute;
+                top: -30%;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 900px;
+                height: 700px;
+                background: radial-gradient(ellipse, rgba(108,99,255,0.09) 0%, transparent 65%);
+            }
+
+        /* ── CONTAINER ── */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            padding: 32px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* ── BADGE ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent2);
+            background: rgba(108,99,255,0.1);
+            border: 1px solid rgba(108,99,255,0.25);
+            border-radius: 100px;
+            padding: 6px 14px;
+            margin-bottom: 28px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent2);
+            animation: blink 2s infinite;
+        }
+
+        @@keyframes blink {
+            0%, 100%
+
+        {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.2;
+        }
+
+        }
+
+        /* ── TITLE ── */
+        .title {
+            font-family: var(--font-head);
+            font-size: clamp(38px, 9vw, 72px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            text-align: center;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #e8eaf2 30%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--mid);
+            text-align: center;
+            font-weight: 400;
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+
+        /* ── SEARCH FORM ── */
+        .search-card {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: border-color .3s;
+        }
+
+            .search-card:focus-within {
+                border-color: rgba(108,99,255,0.4);
+                box-shadow: 0 0 0 4px rgba(108,99,255,0.06);
+            }
+
+        .input-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .city-input {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--white);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            letter-spacing: 0.3px;
+        }
+
+            .city-input::placeholder {
+                color: var(--mid);
+                font-weight: 400;
+            }
+
+            .city-input:focus {
+                border-color: rgba(108,99,255,0.5);
+                box-shadow: 0 0 0 3px rgba(108,99,255,0.08);
+            }
+
+        .search-btn {
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: background .2s, transform .15s, box-shadow .2s;
+            white-space: nowrap;
+        }
+
+            .search-btn:hover {
+                background: #7c75ff;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(108,99,255,0.35);
+            }
+
+            .search-btn:active {
+                transform: translateY(0);
+            }
+
+        /* ── RESULT CARD ── */
+        .result-card {
+            width: 100%;
+            background: var(--green-bg);
+            border: 1px solid var(--green-br);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            animation: popIn .4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @@keyframes popIn {
+            from
+
+        {
+            opacity: 0;
+            transform: scale(0.94) translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .result-header-text {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green);
+        }
+
+        .result-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .result-row-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--mid);
+        }
+
+        .result-row-val {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .dest-id-val {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--green);
+            letter-spacing: 1px;
+        }
+
+        /* copy button */
+        .copy-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--mid);
+            cursor: pointer;
+            transition: all .18s;
+            margin-left: 12px;
+        }
+
+            .copy-btn:hover {
+                background: rgba(255,255,255,0.1);
+                color: var(--white);
+            }
+
+        /* ── NEXT BUTTON ── */
+        .next-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 28px;
+            background: linear-gradient(135deg, #6c63ff 0%, #a78bfa 100%);
+            border: none;
+            border-radius: 14px;
+            font-family: var(--font-head);
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .2s, box-shadow .2s, opacity .2s;
+            letter-spacing: -0.3px;
+            animation: popIn .5s .1s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+            .next-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 36px rgba(108,99,255,0.4);
+            }
+
+            .next-btn:active {
+                transform: translateY(0);
+            }
+
+            .next-btn svg {
+                transition: transform .2s;
+            }
+
+            .next-btn:hover svg {
+                transform: translateX(4px);
+            }
+
+        /* ── EMPTY STATE ── */
+        .empty-card {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 28px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 14px;
+        }
+
+        .empty-card p {
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: var(--mid);
+        }
+
+        /* ── QUICK CHIPS ── */
+        .quick-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-top: 16px;
+            margin-bottom: 10px;
+            display: block;
+            width: 100%;
+        }
+
+        .quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .chip {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--mid);
+            cursor: pointer;
+            transition: all .18s;
+            text-decoration: none;
+        }
+
+            .chip:hover {
+                border-color: rgba(108,99,255,0.4);
+                color: var(--white);
+                background: rgba(108,99,255,0.1);
+            }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e2030;
+            border-radius: 3px;
+        }
+
+        @@media (max-width: 480px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            .input-row {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+
+    <div class="container">
+
+        <!-- BADGE -->
+        <div class="badge">
+            <span class="badge-dot"></span>
+            Booking.com · RapidAPI
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="title">Lokasyon<br />Bulucu</h1>
+        <p class="subtitle">Şehir adını girerek Booking.com<br />dest_id değerini anında öğren</p>
+
+        <!-- SEARCH FORM -->
+        <div class="search-card">
+            <label class="input-label">Şehir Adı</label>
+            <form method="get" action="/SearchLocationId/Index">
+                <div class="input-row">
+                    <input class="city-input"
+                           type="text"
+                           name="cityName"
+                           placeholder="İstanbul, Paris, Dubai…"
+                           value="@ViewContext.HttpContext.Request.Query["cityName"]"
+                           autocomplete="off" />
+                    <button class="search-btn" type="submit">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        Ara
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- QUICK CITIES -->
+        @if (!hasResult)
+        {
+            <span class="quick-label">Popüler Şehirler</span>
+            <div class="quick-chips">
+                @foreach (var city in new[] { "Antalya", "Istanbul", "Ankara", "Izmir", "Bodrum", "Dubai", "Paris", "London", "Rome", "Barcelona" })
+                {
+                    <a class="chip" href="/SearchLocationId/Index?cityName=@city">@city</a>
+                }
+            </div>
+        }
+
+        <!-- RESULT -->
+        @if (hasResult)
+        {
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="check-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <span class="result-header-text">Lokasyon Bulundu</span>
+                </div>
+
+                <div class="result-rows">
+                    <div class="result-row">
+                        <span class="result-row-label">Destination ID</span>
+                        <div style="display:flex;align-items:center;">
+                            <span class="result-row-val dest-id-val" id="destIdVal">@result!.dest_id</span>
+                            <button class="copy-btn" onclick="copyDestId()">kopyala</button>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-row-label">Aranan Şehir</span>
+                        <span class="result-row-val">@ViewContext.HttpContext.Request.Query["cityName"]</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-row-label">API Kaynağı</span>
+                        <span class="result-row-val" style="font-size:11px;color:var(--mid)">booking-com.p.rapidapi.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEXT STEP BUTTON -->
+            <a class="next-btn" href="/BookingByCity/Index?cityId=@result!.dest_id">
+                Bu ID ile Otel Ara
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
+            </a>
+        }
+        else if (ViewContext.HttpContext.Request.Query.ContainsKey("cityName"))
+        {
+            <!-- NO RESULT -->
+            <div class="empty-card">
+                <div class="empty-icon">🔍</div>
+                <p>Aradığınız şehir için sonuç bulunamadı.<br />Farklı bir isim deneyebilirsiniz.</p>
+            </div>
+        }
+
+    </div>
+
+    <script>
+        function copyDestId() {
+            const val = document.getElementById('destIdVal')?.textContent?.trim();
+            if (!val) return;
+            navigator.clipboard.writeText(val).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'kopyalandı ✓';
+                btn.style.color = '#10b981';
+                setTimeout(() => {
+                    btn.textContent = 'kopyala';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

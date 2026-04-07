@@ -1,0 +1,37 @@
+@model List<ResultContactDto>
+<li class="icons dropdown">
+    <a href="javascript:void(0)" data-toggle="dropdown">
+        <i class="mdi mdi-email-outline"></i>
+        <span class="badge gradient-1 badge-pill badge-primary">@ViewBag.messageCount</span>
+    </a>
+    <div class="drop-down animated fadeIn dropdown-menu">
+        <div class="dropdown-content-heading d-flex justify-content-between">
+            <span class="">@ViewBag.messageCount Yeni Mesaj</span>
+            <span class="text-muted">3 Gösteriliyor</span>
+        </div>
+        <div class="dropdown-content-body">
+            <ul>
+                @foreach (var x in Model)
+                {
+                    <li class="notification-unread">
+                        <a href="/ContactAdmin/MessageDetails/@x.ContactId/">
+                            <img class="float-left mr-3 avatar-img" src="https://cdn-icons-png.flaticon.com/512/6596/6596121.png" alt="">
+                            <div class="notification-content">
+                                <div class="notification-heading">@x.Name</div>
+                                <div class="notification-timestamp">@x.Date.ToString("dd MMM yyyy")</div>
+                                @if (x.Content.Length>29)
+                                {
+                                    <div class="notification-text">@x.Content.Substring(0,30)...</div>
+                                }
+                                else
+                                {
+                                    <div class="notification-text">@x.Content</div>
+                                }
+                            </div>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</li>

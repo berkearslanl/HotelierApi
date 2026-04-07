@@ -1,0 +1,23 @@
+﻿@model AddTestimonialViewModel
+@{
+    ViewData["Title"] = "AddTestmonial";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <label>Referans Adı</label>
+    <input type="text" asp-for="Name" class="form-control" />
+    <br />
+    <label>Referans Ünvanı</label>
+    <input type="text" asp-for="Title" class="form-control" />
+    <br />
+    <label>Referans Açıklaması</label>
+    <input type="text" asp-for="Description" class="form-control" />
+    <br />
+    <label>Görsel Url</label>
+    <input type="text" asp-for="Image" class="form-control" />
+    <br />
+    <button class="btn mb-1 btn-rounded btn-outline-success" type="submit">Referansı Ekle</button>
+</form>
+
+

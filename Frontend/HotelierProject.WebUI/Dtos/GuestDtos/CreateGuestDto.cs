@@ -1,0 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace HotelierProject.WebUI.Dtos.GuestDtos
+{
+    public class CreateGuestDto
+    {
+        [Required(ErrorMessage = "Misafir adını giriniz!")]
+        public string Name { get; set; }
+
+        [Required(ErrorMessage = "Misafir soyadını giriniz!")]
+        public string Surname { get; set; }
+
+        [Required(ErrorMessage = "Şehir giriniz!")]
+        public string City { get; set; }
+    }
+}

@@ -1,0 +1,733 @@
+﻿@model List<BookingApiViewModel.Result>
+@{
+    Layout = null;
+    ViewData["Title"] = "Otel Sonuçları";
+    var cityId = ViewContext.HttpContext.Request.Query["cityId"].ToString();
+    var first = Model?.FirstOrDefault();
+    var checkin = first?.checkinDate ?? "2026-09-18";
+    var checkout = first?.checkoutDate ?? "2026-09-19";
+    var total = Model?.Count ?? 0;
+
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Search Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Unbounded:wght@400;600;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:      #0a0a0a;
+            --panel:   #111111;
+            --line:    #1f1f1f;
+            --line2:   #2a2a2a;
+            --lime:    #c8f135;
+            --lime-dim:#8aaa1f;
+            --lime-bg: rgba(200,241,53,0.06);
+            --white:   #f2f2f2;
+            --mid:     #555;
+            --faint:   #1a1a1a;
+            --red:     #ff4545;
+            --amber:   #ffaa00;
+            --font-display: 'Unbounded', sans-serif;
+            --font-mono:    'Space Mono', monospace;
+            --font-body:    'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: var(--font-body);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background: repeating-linear-gradient(
+                0deg, transparent, transparent 2px,
+                rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ── TOP BAR ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            height: 48px;
+            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .topbar-left { display: flex; align-items: center; gap: 20px; }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 11px; font-weight: 900;
+            letter-spacing: 2px; color: var(--lime);
+        }
+
+        .topbar-sep { width: 1px; height: 20px; background: var(--line2); }
+
+        .topbar-path {
+            font-family: var(--font-mono);
+            font-size: 10px; color: var(--mid);
+        }
+        .topbar-path span { color: var(--lime); }
+
+        .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+        .status-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--lime);
+            animation: blink 2s infinite;
+        }
+
+        @@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+        .status-text {
+            font-family: var(--font-mono);
+            font-size: 10px; color: var(--lime); letter-spacing: 1px;
+        }
+
+        /* ── LAYOUT ── */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: calc(100vh - 48px);
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            background: var(--panel);
+            border-right: 1px solid var(--line);
+            position: sticky; top: 48px;
+            height: calc(100vh - 48px);
+            overflow-y: auto;
+            display: flex; flex-direction: column;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 3px; }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--line2); }
+
+        .sid-section {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sid-label {
+            font-family: var(--font-mono);
+            font-size: 9px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--mid);
+            margin-bottom: 12px;
+        }
+
+        .sid-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--line2);
+            border-radius: 3px;
+            padding: 9px 12px;
+            font-family: var(--font-mono);
+            font-size: 12px; color: var(--white);
+            outline: none; margin-bottom: 8px;
+            transition: border-color .2s;
+        }
+        .sid-input::placeholder { color: var(--mid); }
+        .sid-input:focus { border-color: var(--lime-dim); }
+
+        .sid-btn {
+            width: 100%;
+            background: var(--lime); border: none;
+            border-radius: 3px; padding: 9px;
+            font-family: var(--font-mono);
+            font-size: 11px; font-weight: 700;
+            color: #0a0a0a; letter-spacing: 1px;
+            cursor: pointer; text-transform: uppercase;
+            transition: opacity .2s;
+        }
+        .sid-btn:hover { opacity: .85; }
+
+        .filter-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--line2);
+            border-radius: 3px; padding: 9px 12px;
+            font-family: var(--font-body);
+            font-size: 12px; color: var(--white);
+            outline: none; margin-bottom: 12px;
+            transition: border-color .2s;
+        }
+        .filter-input::placeholder { color: var(--mid); }
+        .filter-input:focus { border-color: var(--lime-dim); }
+
+        .star-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 4px; margin-bottom: 4px;
+        }
+
+        .sstar-btn {
+            padding: 7px 4px;
+            border: 1px solid var(--line2);
+            border-radius: 3px;
+            background: transparent; color: var(--mid);
+            font-family: var(--font-mono); font-size: 10px;
+            cursor: pointer; text-align: center;
+            transition: all .18s;
+        }
+        .sstar-btn.active {
+            border-color: var(--lime);
+            color: var(--lime);
+            background: var(--lime-bg);
+        }
+
+        .sort-opts { display: flex; flex-direction: column; gap: 2px; }
+
+        .sort-opt {
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 10px; border-radius: 3px;
+            cursor: pointer; transition: background .15s;
+            font-size: 12px; color: var(--mid);
+            font-family: var(--font-mono);
+        }
+        .sort-opt:hover { background: var(--faint); color: var(--white); }
+        .sort-opt.active { background: var(--lime-bg); color: var(--lime); }
+        .sort-opt::before { content:'○'; font-size:8px; }
+        .sort-opt.active::before { content:'●'; }
+
+        .stat-row {
+            display: flex; justify-content: space-between;
+            align-items: baseline;
+            padding: 6px 0; border-bottom: 1px solid var(--line);
+        }
+        .stat-row:last-child { border-bottom: none; }
+        .stat-key { font-family: var(--font-mono); font-size: 10px; color: var(--mid); }
+        .stat-val { font-family: var(--font-mono); font-size: 12px; color: var(--lime); font-weight: 700; }
+
+        .back-link {
+            display: flex; align-items: center; gap: 8px;
+            padding: 14px 20px;
+            font-family: var(--font-mono); font-size: 11px;
+            color: var(--mid); text-decoration: none;
+            transition: color .2s;
+            border-bottom: 1px solid var(--line);
+        }
+        .back-link:hover { color: var(--white); }
+
+        /* ── MAIN ── */
+        .main { display: flex; flex-direction: column; }
+
+        .results-bar {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 14px 28px;
+            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+            gap: 16px; flex-wrap: wrap;
+        }
+
+        .results-counter {
+            font-family: var(--font-display);
+            font-size: 13px; font-weight: 600;
+        }
+        .results-counter span { color: var(--lime); }
+
+        .view-tabs {
+            display: flex; gap: 2px;
+            background: var(--bg);
+            border: 1px solid var(--line2);
+            border-radius: 3px; padding: 3px;
+        }
+
+        .view-tab {
+            padding: 6px 14px; border: none;
+            background: transparent; color: var(--mid);
+            font-family: var(--font-mono); font-size: 10px;
+            cursor: pointer; border-radius: 2px;
+            transition: all .15s; letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .view-tab.active {
+            background: var(--lime); color: #0a0a0a; font-weight: 700;
+        }
+
+        /* ── CARDS ── */
+        .cards-wrap { padding: 24px 28px; }
+
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+            gap: 1px;
+            border: 1px solid var(--line);
+        }
+
+        .hotel-card {
+            background: var(--panel);
+            display: flex; flex-direction: column;
+            transition: background .2s;
+            animation: fadeIn .3s ease both;
+            position: relative; overflow: hidden;
+        }
+
+        @@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+        .hotel-card:hover { background: #161616; }
+
+        .hotel-card::before {
+            content: '';
+            position: absolute; left: 0; top: 0; bottom: 0;
+            width: 2px; background: var(--lime);
+            transform: scaleY(0); transform-origin: bottom;
+            transition: transform .25s ease;
+        }
+        .hotel-card:hover::before { transform: scaleY(1); }
+
+        .card-img-wrap {
+            position: relative; aspect-ratio: 16/9;
+            overflow: hidden; background: #0f0f0f;
+        }
+        .card-img-wrap img {
+            width:100%; height:100%; object-fit:cover;
+            filter: brightness(.85) saturate(.9);
+            transition: filter .3s, transform .4s;
+        }
+        .hotel-card:hover .card-img-wrap img {
+            filter: brightness(1) saturate(1);
+            transform: scale(1.04);
+        }
+
+        .img-placeholder {
+            width:100%; height:100%;
+            display:flex; align-items:center; justify-content:center;
+            color: var(--line2);
+            font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+        }
+
+        .rank-overlay {
+            position: absolute; top:0; left:0;
+            background: var(--lime); color: #0a0a0a;
+            font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+            padding: 4px 8px; letter-spacing: 1px;
+        }
+
+        .stars-overlay {
+            position: absolute; bottom: 8px; right: 8px;
+            background: rgba(0,0,0,.75);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 2px; padding: 3px 7px;
+            font-size: 10px; letter-spacing: 1px; color: #f5c842;
+        }
+
+        .card-data {
+            padding: 14px 16px; flex: 1;
+            display: flex; flex-direction: column; gap: 10px;
+            border-top: 1px solid var(--line);
+        }
+
+        .card-type-tag {
+            font-family: var(--font-mono); font-size: 9px;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--mid); border: 1px solid var(--line2);
+            border-radius: 2px; padding: 2px 6px; width: fit-content;
+        }
+
+        .card-name {
+            font-family: var(--font-display);
+            font-size: 12px; font-weight: 600; line-height: 1.4;
+            color: var(--white); letter-spacing: -.3px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+
+        .score-line { display: flex; align-items: center; gap: 10px; }
+
+        .score-num {
+            font-family: var(--font-mono);
+            font-size: 22px; font-weight: 700; line-height: 1;
+            color: var(--lime);
+        }
+        .score-num.mid-s { color: var(--amber); }
+        .score-num.low-s { color: var(--red); }
+
+        .score-word  { font-size:12px; font-weight:500; color:var(--white); display:block; }
+        .score-count { font-family:var(--font-mono); font-size:10px; color:var(--mid); display:block; margin-top:1px; }
+
+        .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+
+        .meta-cell {
+            background: var(--bg); border: 1px solid var(--line);
+            border-radius: 2px; padding: 6px 8px;
+        }
+        .meta-label { font-family:var(--font-mono); font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:var(--mid); margin-bottom:2px; }
+        .meta-val   { font-family:var(--font-mono); font-size:11px; color:var(--white); }
+
+        .card-foot {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 16px; border-top: 1px solid var(--line);
+        }
+
+        .currency-tag {
+            font-family: var(--font-mono); font-size: 10px;
+            color: var(--lime-dim); letter-spacing: 1px;
+        }
+
+        .map-btn {
+            font-family: var(--font-mono); font-size: 10px;
+            color: var(--mid); text-decoration: none; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 5px;
+            transition: color .2s;
+        }
+        .map-btn:hover { color: var(--lime); }
+
+        /* ── LIST ── */
+        .hotel-list { display: none; }
+        .hotel-list.visible { display: block; }
+        .hotel-grid.hidden  { display: none; }
+
+        .list-head {
+            display: grid;
+            grid-template-columns: 48px 2fr 70px 80px 110px 50px;
+            gap: 12px; padding: 10px 28px;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--font-mono); font-size: 9px;
+            letter-spacing: 2px; text-transform: uppercase; color: var(--mid);
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: 48px 2fr 70px 80px 110px 50px;
+            gap: 12px; align-items: center;
+            padding: 12px 28px;
+            border-bottom: 1px solid var(--line);
+            transition: background .15s;
+            animation: fadeIn .3s ease both;
+        }
+        .list-row:hover { background: var(--panel); }
+
+        .list-rank { font-family:var(--font-mono); font-size:14px; color:var(--lime); font-weight:700; }
+        .list-name { font-family:var(--font-display); font-size:12px; font-weight:600; color:var(--white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .list-score { font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--lime); }
+        .list-score.mid-s { color:var(--amber); }
+        .list-score.low-s { color:var(--red); }
+        .list-stars { font-size:11px; color:#f5c842; letter-spacing:1px; }
+        .list-dates { font-family:var(--font-mono); font-size:9px; color:var(--mid); line-height:1.8; }
+        .list-map { font-family:var(--font-mono); font-size:12px; color:var(--mid); text-decoration:none; text-align:center; display:block; transition:color .2s; }
+        .list-map:hover { color:var(--lime); }
+
+        /* ── EMPTY ── */
+        .empty-msg { display:none; padding:60px 28px; text-align:center; }
+        .empty-msg.visible { display:block; }
+        .empty-msg p { font-family:var(--font-mono); font-size:13px; color:var(--mid); letter-spacing:1px; }
+
+        .no-data {
+            display:flex; flex-direction:column; align-items:center;
+            justify-content:center; padding:80px 28px; gap:16px; text-align:center;
+        }
+        .no-data p { font-family:var(--font-mono); font-size:13px; color:var(--mid); }
+        .no-data a {
+            font-family:var(--font-mono); font-size:11px; color:var(--lime);
+            text-decoration:none; border:1px solid var(--lime-dim);
+            padding:8px 16px; border-radius:2px; transition:background .2s;
+        }
+        .no-data a:hover { background:var(--lime-bg); }
+
+        ::-webkit-scrollbar { width:4px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:var(--line2); border-radius:2px; }
+
+        @@media (max-width:900px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position:static; height:auto; }
+            .list-head,.list-row { grid-template-columns: 36px 1fr 60px 60px; }
+            .list-head>*:nth-child(5),.list-row>*:nth-child(5),
+            .list-head>*:nth-child(6),.list-row>*:nth-child(6) { display:none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="logo">HOTELSCAN</span>
+        <div class="topbar-sep"></div>
+        <span class="topbar-path">/search/<span>@(string.IsNullOrEmpty(cityId) ? "default" : cityId)</span></span>
+    </div>
+    <div class="topbar-right">
+        <div class="status-dot"></div>
+        <span class="status-text">LIVE</span>
+    </div>
+</div>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a class="back-link" href="/SearchLocationId/Index">← lokasyon ara</a>
+
+        <div class="sid-section">
+            <div class="sid-label">// dest_id ile ara</div>
+            <form method="get" action="/BookingByCity/Index">
+                <input class="sid-input" type="text" name="cityId" placeholder="-735347" value="@cityId" />
+                <button class="sid-btn" type="submit">► çalıştır</button>
+            </form>
+        </div>
+
+        <div class="sid-section">
+            <div class="sid-label">// otel filtrele</div>
+            <input id="filterName" class="filter-input" type="text" placeholder="otel adı…" />
+            <div class="sid-label" style="margin-top:8px">// yıldız</div>
+            <div class="star-grid">
+                <button class="sstar-btn active" data-stars="0">TÜM</button>
+                <button class="sstar-btn" data-stars="2">★★</button>
+                <button class="sstar-btn" data-stars="3">★★★</button>
+                <button class="sstar-btn" data-stars="4">★★★★</button>
+                <button class="sstar-btn" data-stars="5">5★</button>
+            </div>
+        </div>
+
+        <div class="sid-section">
+            <div class="sid-label">// sıralama</div>
+            <div class="sort-opts">
+                <div class="sort-opt active" data-sort="rank">popularite</div>
+                <div class="sort-opt" data-sort="score-desc">puan ↓</div>
+                <div class="sort-opt" data-sort="score-asc">puan ↑</div>
+                <div class="sort-opt" data-sort="reviews">yorum sayısı</div>
+            </div>
+        </div>
+
+        <div class="sid-section">
+            <div class="sid-label">// istatistik</div>
+            @if (Model != null && Model.Count > 0)
+            {
+                var avgScore  = Model.Where(x => x.reviewScore > 0).Select(x => (double)x.reviewScore).DefaultIfEmpty(0).Average();
+                var maxScore  = Model.Select(x => x.reviewScore).DefaultIfEmpty(0).Max();
+                var totalRev  = Model.Sum(x => x.reviewCount);
+                var withPhoto = Model.Count(x => !string.IsNullOrEmpty(x.photoMainUrl));
+
+                <div class="stat-row"><span class="stat-key">toplam otel</span><span class="stat-val">@total</span></div>
+                <div class="stat-row"><span class="stat-key">ort. puan</span><span class="stat-val">@avgScore.ToString("F1")</span></div>
+                <div class="stat-row"><span class="stat-key">maks. puan</span><span class="stat-val">@maxScore.ToString("F1")</span></div>
+                <div class="stat-row"><span class="stat-key">toplam yorum</span><span class="stat-val">@totalRev.ToString("N0")</span></div>
+                <div class="stat-row"><span class="stat-key">fotoğraflı</span><span class="stat-val">@withPhoto</span></div>
+                <div class="stat-row"><span class="stat-key">giriş</span><span class="stat-val" style="font-size:10px">@checkin</span></div>
+                <div class="stat-row"><span class="stat-key">çıkış</span><span class="stat-val" style="font-size:10px">@checkout</span></div>
+            }
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="results-bar">
+                <div class="results-counter"><span id="visibleCount">@total</span> sonuç · @total toplam</div>
+                <div class="view-tabs">
+                    <button class="view-tab active" id="btnGrid">GRID</button>
+                    <button class="view-tab" id="btnList">LIST</button>
+                </div>
+            </div>
+
+            <div class="cards-wrap">
+                <!-- GRID -->
+                <div class="hotel-grid" id="hotelGrid">
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        var h          = Model[i];
+                        var stars      = h.accuratePropertyClass > 0 ? h.accuratePropertyClass : h.propertyClass;
+                        var starsStr   = stars > 0 ? new string('★', Math.Min(stars, 5)) : "";
+                        var score      = h.reviewScore;
+                        var scoreClass = score >= 8.5 ? "" : score >= 7.0 ? "mid-s" : "low-s";
+                        var mapUrl     = $"https://www.google.com/maps?q={h.latitude},{h.longitude}";
+                        var propType   = string.IsNullOrEmpty(h.propertyType) ? "HOTEL" : h.propertyType.ToUpper();
+
+                        <div class="hotel-card"
+                             data-name="@h.name?.ToLower()"
+                             data-stars="@stars"
+                             data-score="@score"
+                             data-reviews="@h.reviewCount"
+                             data-rank="@h.rankingPosition"
+                             style="animation-delay:@(i*25)ms">
+
+                            <div class="card-img-wrap">
+                                @if (!string.IsNullOrEmpty(h.photoMainUrl))
+                                {
+                                    <img src="@h.photoMainUrl" alt="@h.name" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <div class="img-placeholder">NO IMAGE</div>
+                                }
+                                @if (h.rankingPosition > 0) { <div class="rank-overlay">#@h.rankingPosition</div> }
+                                @if (!string.IsNullOrEmpty(starsStr)) { <div class="stars-overlay">@starsStr</div> }
+                            </div>
+
+                            <div class="card-data">
+                                <div class="card-type-tag">@propType</div>
+                                <div class="card-name">@h.name</div>
+
+                                @if (score > 0)
+                                {
+                                    <div class="score-line">
+                                        <div class="score-num @scoreClass">@score.ToString("F1")</div>
+                                        <div>
+                                            @if (!string.IsNullOrEmpty(h.reviewScoreWord)) { <span class="score-word">@h.reviewScoreWord</span> }
+                                            @if (h.reviewCount > 0) { <span class="score-count">@h.reviewCount.ToString("N0") reviews</span> }
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="meta-grid">
+                                    <div class="meta-cell">
+                                        <div class="meta-label">CHECK-IN</div>
+                                        <div class="meta-val">@h.checkinDate</div>
+                                    </div>
+                                    <div class="meta-cell">
+                                        <div class="meta-label">CHECK-OUT</div>
+                                        <div class="meta-val">@h.checkoutDate</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-foot">
+                                <span class="currency-tag">@(string.IsNullOrEmpty(h.currency) ? "EUR" : h.currency)</span>
+                                <a class="map-btn" href="@mapUrl" target="_blank" rel="noopener">⌖ MAP</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- LIST -->
+                <div class="hotel-list" id="hotelList">
+                    <div class="list-head">
+                        <span>#</span><span>Otel</span><span>Puan</span>
+                        <span>Yıldız</span><span>Tarihler</span><span>↗</span>
+                    </div>
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        var h          = Model[i];
+                        var stars      = h.accuratePropertyClass > 0 ? h.accuratePropertyClass : h.propertyClass;
+                        var starsStr   = stars > 0 ? new string('★', Math.Min(stars, 5)) : "—";
+                        var score      = h.reviewScore;
+                        var scoreClass = score >= 8.5 ? "" : score >= 7.0 ? "mid-s" : "low-s";
+                        var mapUrl     = $"https://www.google.com/maps?q={h.latitude},{h.longitude}";
+
+                        <div class="list-row"
+                             data-name="@h.name?.ToLower()"
+                             data-stars="@stars"
+                             data-score="@score"
+                             data-reviews="@h.reviewCount"
+                             data-rank="@h.rankingPosition"
+                             style="animation-delay:@(i*15)ms">
+                            <div class="list-rank">@(h.rankingPosition > 0 ? h.rankingPosition : i+1)</div>
+                            <div class="list-name">@h.name</div>
+                            <div class="list-score @scoreClass">@(score > 0 ? score.ToString("F1") : "—")</div>
+                            <div class="list-stars">@starsStr</div>
+                            <div class="list-dates">@h.checkinDate<br/>@h.checkoutDate</div>
+                            <a class="list-map" href="@mapUrl" target="_blank" rel="noopener">⌖</a>
+                        </div>
+                    }
+                </div>
+
+                <div class="empty-msg" id="emptyMsg">
+                    <p>// no results found</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="no-data">
+                <p>// 0 results · dest_id: @(string.IsNullOrEmpty(cityId) ? "null" : cityId)</p>
+                <a href="/SearchLocationId/Index">← yeni şehir ara</a>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    const filterName   = document.getElementById('filterName');
+    const starBtns     = document.querySelectorAll('.sstar-btn');
+    const sortOpts     = document.querySelectorAll('.sort-opt');
+    const visibleCount = document.getElementById('visibleCount');
+    const emptyMsg     = document.getElementById('emptyMsg');
+    const hotelGrid    = document.getElementById('hotelGrid');
+    const hotelList    = document.getElementById('hotelList');
+    const btnGrid      = document.getElementById('btnGrid');
+    const btnList      = document.getElementById('btnList');
+
+    let activeStars = 0, activeSort = 'rank', isGrid = true;
+
+    btnGrid?.addEventListener('click', () => {
+        isGrid = true;
+        btnGrid.classList.add('active'); btnList.classList.remove('active');
+        hotelGrid?.classList.remove('hidden'); hotelList?.classList.remove('visible');
+    });
+
+    btnList?.addEventListener('click', () => {
+        isGrid = false;
+        btnList.classList.add('active'); btnGrid.classList.remove('active');
+        hotelGrid?.classList.add('hidden'); hotelList?.classList.add('visible');
+        render();
+    });
+
+    starBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            starBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeStars = parseInt(btn.dataset.stars);
+            render();
+        });
+    });
+
+    sortOpts.forEach(opt => {
+        opt.addEventListener('click', () => {
+            sortOpts.forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+            activeSort = opt.dataset.sort;
+            render();
+        });
+    });
+
+    filterName?.addEventListener('input', render);
+
+    function render() {
+        [hotelGrid, hotelList].forEach(container => {
+            if (!container) return;
+            const q = filterName?.value.trim().toLowerCase() ?? '';
+            const items = Array.from(container.querySelectorAll('[data-name]'));
+
+            let visible = items.filter(el => {
+                return (!q || el.dataset.name.includes(q)) &&
+                       (activeStars === 0 || parseInt(el.dataset.stars) === activeStars);
+            });
+
+            const hidden = items.filter(el => !visible.includes(el));
+
+            visible.sort((a,b) => {
+                if (activeSort==='rank')       return parseInt(a.dataset.rank)-parseInt(b.dataset.rank);
+                if (activeSort==='score-desc') return parseFloat(b.dataset.score)-parseFloat(a.dataset.score);
+                if (activeSort==='score-asc')  return parseFloat(a.dataset.score)-parseFloat(b.dataset.score);
+                if (activeSort==='reviews')    return parseInt(b.dataset.reviews)-parseInt(a.dataset.reviews);
+                return 0;
+            });
+
+            [...visible,...hidden].forEach(el => container.appendChild(el));
+            items.forEach(el => el.style.display = visible.includes(el) ? '' : 'none');
+
+            if (container===hotelGrid && visibleCount) visibleCount.textContent = visible.length;
+            if (emptyMsg) emptyMsg.classList.toggle('visible', visible.length===0);
+        });
+    }
+</script>
+</body>
+</html>

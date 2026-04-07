@@ -1,0 +1,107 @@
+@model HotelierProject.WebUI.Models.Setting.UserSettingsViewModel
+@{
+    ViewData["Title"] = "Ayarlar";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="fa fa-cog text-primary mr-2"></i>Hesap Ayarları</h4>
+</div>
+
+<form method="post" asp-action="Index" asp-controller="Settings">
+    <div class="row">
+
+        <!-- Profil Bilgileri -->
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <i class="fa fa-user mr-1"></i> Profil Bilgileri
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Ad</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                            </div>
+                            <input type="text" class="form-control" asp-for="Name" placeholder="Adınız" />
+                        </div>
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Soyad</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                            </div>
+                            <input type="text" class="form-control" asp-for="Surname" placeholder="Soyadınız" />
+                        </div>
+                        <span asp-validation-for="Surname" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Kullanıcı Adı</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-at"></i></span>
+                            </div>
+                            <input type="text" class="form-control bg-light" asp-for="Username" readonly />
+                        </div>
+                        <small class="form-text text-muted">Kullanıcı adı değiştirilemez.</small>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold">E-Posta</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                            </div>
+                            <input type="email" class="form-control" asp-for="Email" placeholder="E-posta adresiniz" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Şifre Güncelleme -->
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-white">
+                    <i class="fa fa-lock mr-1"></i> Şifre Güncelleme
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info py-2 mb-3" style="font-size:13px;">
+                        <i class="fa fa-info-circle mr-1"></i>
+                        Şifrenizi değiştirmek istemiyorsanız bu alanları boş bırakın.
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Yeni Şifre</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-key"></i></span>
+                            </div>
+                            <input type="password" class="form-control" asp-for="Password" placeholder="Yeni şifre" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold">Şifre Tekrar</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-key"></i></span>
+                            </div>
+                            <input type="password" class="form-control" asp-for="ConfirmPassword" placeholder="Şifreyi tekrar giriniz" />
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="fa fa-save mr-1"></i> Değişiklikleri Kaydet
+        </button>
+    </div>
+</form>

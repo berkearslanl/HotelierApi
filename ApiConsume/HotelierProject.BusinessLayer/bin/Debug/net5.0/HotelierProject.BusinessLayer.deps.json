@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v5.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v5.0": {
+      "HotelierProject.BusinessLayer/1.0.0": {
+        "runtime": {
+          "HotelierProject.BusinessLayer.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HotelierProject.BusinessLayer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

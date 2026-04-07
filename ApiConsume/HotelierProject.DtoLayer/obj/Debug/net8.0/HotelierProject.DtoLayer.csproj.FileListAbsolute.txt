@@ -1,0 +1,15 @@
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\bin\Debug\net8.0\HotelierProject.DtoLayer.deps.json
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\bin\Debug\net8.0\HotelierProject.DtoLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\bin\Debug\net8.0\HotelierProject.DtoLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.AssemblyInfoInputs.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.AssemblyInfo.cs
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.csproj.CoreCompileInputs.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\refint\HotelierProject.DtoLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\ref\HotelierProject.DtoLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\bin\Debug\net8.0\HotelierProject.EntityLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\bin\Debug\net8.0\HotelierProject.EntityLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\HotelierProject.DtoLayer.csproj.AssemblyReference.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.DtoLayer\obj\Debug\net8.0\Hotelier.53EFA044.Up2Date

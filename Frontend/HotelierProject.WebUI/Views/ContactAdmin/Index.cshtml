@@ -1,0 +1,14 @@
+@model List<ResultContactDto>
+@{
+    ViewData["Title"] = "İletişim Mesajları";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+
+<div class="col-lg-12">
+
+    @await Html.PartialAsync("_MailSidebarPartial")
+    @await Html.PartialAsync("_MailListPartial", Model)
+
+
+</div>

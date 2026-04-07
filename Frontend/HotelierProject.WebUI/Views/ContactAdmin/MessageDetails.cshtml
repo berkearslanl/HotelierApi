@@ -1,0 +1,36 @@
+﻿@model GetContactByIdDto
+@{
+    ViewData["Title"] = "MessageDetails";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+
+<div class="col-lg-12">
+
+    @await Html.PartialAsync("_MailSidebarPartial")
+    <div class="email-right-box">
+        <div class="read-content">
+            <div class="media pt-5">
+                <img class="mr-3 rounded-circle" src="/adminweb/images/avatar/1.jpg">
+                <div class="media-body">
+                    <h5 class="m-b-3">@Model.Name</h5>
+                    <p class="m-b-2">@Model.Date.ToString("dd MMMM yyyy")</p>
+                </div>
+
+            </div>
+            <hr>
+            <div class="media mb-4 mt-1">
+                <div class="media-body">
+                    <span class="float-right">@Model.Date.ToShortTimeString()</span>
+                    <h4 class="m-0 text-primary">@Model.Subject</h4><small class="text-muted"><b class="text-dark">Gönderen: </b>@Model.Mail</small>
+                </div>
+            </div>
+            <p>@Model.Content</p>
+            <hr />
+        </div>
+    </div>
+</div>
+
+
+
+

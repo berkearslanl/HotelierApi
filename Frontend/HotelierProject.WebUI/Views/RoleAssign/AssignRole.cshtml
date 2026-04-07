@@ -1,0 +1,56 @@
+@model List<HotelierProject.WebUI.Models.Role.RoleAssignViewModel>
+@{
+    ViewData["Title"] = "Rol Ata";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="fa fa-shield text-primary mr-2"></i>Rol Ata</h4>
+    <a href="/RoleAssign/Index/" class="btn btn-secondary btn-sm">
+        <i class="fa fa-arrow-left mr-1"></i> Geri Dön
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <i class="fa fa-check-square-o mr-1"></i> Roller — Atamak istediğiniz rolleri işaretleyin
+            </div>
+            <div class="card-body p-0">
+                <form method="post" asp-action="AssignRole" asp-controller="RoleAssign">
+                    <ul class="list-group list-group-flush">
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            <li class="list-group-item">
+                                <input type="hidden" asp-for="@Model[i].RoleId" />
+                                <input type="hidden" asp-for="@Model[i].RoleName" />
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox"
+                                           class="custom-control-input"
+                                           asp-for="@Model[i].RoleExist"
+                                           id="role_@Model[i].RoleId" />
+                                    <label class="custom-control-label d-flex align-items-center"
+                                           for="role_@Model[i].RoleId"
+                                           style="cursor:pointer;">
+                                        <span class="badge badge-light border mr-2" style="font-size:13px; padding:5px 10px;">
+                                            <i class="fa fa-tag text-primary mr-1"></i>@Model[i].RoleName
+                                        </span>
+                                    </label>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                    <div class="card-footer d-flex justify-content-end">
+                        <a href="/RoleAssign/Index/" class="btn btn-secondary mr-2">
+                            <i class="fa fa-times mr-1"></i> İptal
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-save mr-1"></i> Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

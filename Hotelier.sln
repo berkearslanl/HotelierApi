@@ -1,0 +1,85 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37027.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ApiConsume", "ApiConsume", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelierProject.WebApi", "ApiConsume\HotelierProject.WebApi\HotelierProject.WebApi.csproj", "{3B7499C8-44B6-4E95-A145-0C977A40A4A6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelierProject.EntityLayer", "ApiConsume\HotelierProject.EntityLayer\HotelierProject.EntityLayer.csproj", "{7FF7BF28-43E5-4FE1-81EC-98433B9C5DE9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelierProject.DataAccessLayer", "ApiConsume\HotelierProject.DataAccessLayer\HotelierProject.DataAccessLayer.csproj", "{799CCDE6-63CF-4297-88CE-118C76817C9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelierProject.BusinessLayer", "ApiConsume\HotelierProject.BusinessLayer\HotelierProject.BusinessLayer.csproj", "{19A0516D-8C96-4715-AFD9-562757C419AE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelierProject.DtoLayer", "ApiConsume\HotelierProject.DtoLayer\HotelierProject.DtoLayer.csproj", "{514B29AA-38E0-4B90-8938-B6930ECCD39D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Frontend", "Frontend", "{07F7FD81-F45D-4541-B71F-0E6FB9452055}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelierProject.WebUI", "Frontend\HotelierProject.WebUI\HotelierProject.WebUI.csproj", "{9026CC60-0904-4C8A-B91F-91F1D865FCD9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RapidApi", "RapidApi", "{E7490A87-7595-409E-A5CC-DC933528A3B6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapidApiConsume", "RapidApi\RapidApiConsume\RapidApiConsume.csproj", "{88365DF0-A0C5-4C23-BDA1-80651FEF69EA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "JwtProject", "JwtProject", "{C829B94A-C46E-40B4-A91B-8B9D3D7FA3B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApiJwt", "JwtProject\WebApiJwt\WebApiJwt.csproj", "{404A3A5E-A070-4D88-95BF-82CE15BC0062}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3B7499C8-44B6-4E95-A145-0C977A40A4A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B7499C8-44B6-4E95-A145-0C977A40A4A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B7499C8-44B6-4E95-A145-0C977A40A4A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B7499C8-44B6-4E95-A145-0C977A40A4A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7FF7BF28-43E5-4FE1-81EC-98433B9C5DE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FF7BF28-43E5-4FE1-81EC-98433B9C5DE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FF7BF28-43E5-4FE1-81EC-98433B9C5DE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FF7BF28-43E5-4FE1-81EC-98433B9C5DE9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{799CCDE6-63CF-4297-88CE-118C76817C9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{799CCDE6-63CF-4297-88CE-118C76817C9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{799CCDE6-63CF-4297-88CE-118C76817C9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{799CCDE6-63CF-4297-88CE-118C76817C9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{19A0516D-8C96-4715-AFD9-562757C419AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19A0516D-8C96-4715-AFD9-562757C419AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19A0516D-8C96-4715-AFD9-562757C419AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19A0516D-8C96-4715-AFD9-562757C419AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{514B29AA-38E0-4B90-8938-B6930ECCD39D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{514B29AA-38E0-4B90-8938-B6930ECCD39D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{514B29AA-38E0-4B90-8938-B6930ECCD39D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{514B29AA-38E0-4B90-8938-B6930ECCD39D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9026CC60-0904-4C8A-B91F-91F1D865FCD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9026CC60-0904-4C8A-B91F-91F1D865FCD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9026CC60-0904-4C8A-B91F-91F1D865FCD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9026CC60-0904-4C8A-B91F-91F1D865FCD9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88365DF0-A0C5-4C23-BDA1-80651FEF69EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88365DF0-A0C5-4C23-BDA1-80651FEF69EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88365DF0-A0C5-4C23-BDA1-80651FEF69EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88365DF0-A0C5-4C23-BDA1-80651FEF69EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{404A3A5E-A070-4D88-95BF-82CE15BC0062}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{404A3A5E-A070-4D88-95BF-82CE15BC0062}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{404A3A5E-A070-4D88-95BF-82CE15BC0062}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{404A3A5E-A070-4D88-95BF-82CE15BC0062}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3B7499C8-44B6-4E95-A145-0C977A40A4A6} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{7FF7BF28-43E5-4FE1-81EC-98433B9C5DE9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{799CCDE6-63CF-4297-88CE-118C76817C9C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{19A0516D-8C96-4715-AFD9-562757C419AE} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{514B29AA-38E0-4B90-8938-B6930ECCD39D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{9026CC60-0904-4C8A-B91F-91F1D865FCD9} = {07F7FD81-F45D-4541-B71F-0E6FB9452055}
+		{88365DF0-A0C5-4C23-BDA1-80651FEF69EA} = {E7490A87-7595-409E-A5CC-DC933528A3B6}
+		{404A3A5E-A070-4D88-95BF-82CE15BC0062} = {C829B94A-C46E-40B4-A91B-8B9D3D7FA3B5}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {12C1F028-A6A8-4B22-A9BE-A39D8F2C80EF}
+	EndGlobalSection
+EndGlobal

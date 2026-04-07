@@ -1,0 +1,37 @@
+@model List<ResultSubscribeDto>
+<li class="icons dropdown">
+    <a href="javascript:void(0)" data-toggle="dropdown">
+        <i class="mdi mdi-bell-outline"></i>
+        <span class="badge badge-pill gradient-2 badge-primary">@ViewBag.subscribeCount</span>
+    </a>
+    <div class="drop-down animated fadeIn dropdown-menu dropdown-notfication">
+        <div class="dropdown-content-heading d-flex justify-content-between">
+            <span class="">@ViewBag.subscribeCount Yeni Abone</span>
+            <span class="text-muted">3 Gösteriliyor</span>
+        </div>
+        <div class="dropdown-content-body">
+            <ul>
+                @{
+                    var colors = new[] { "bg-primary", "bg-success", "bg-danger", "bg-warning", "bg-info" };
+                    int i = 0;
+                }
+                @foreach (var x in Model)
+                {
+                    var color = colors[i % colors.Length];
+                    i++;
+                    <li>
+                        <a href="/Subscribe/Index/">
+                            <span class="mr-3 avatar-icon @color">
+                                <i class="icon-user-follow"></i>
+                            </span>
+                            <div class="notification-content">
+                                <h6 class="notification-heading">Abone Oldu!</h6>
+                                <span class="notification-text">@x.Mail</span>
+                            </div>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</li>

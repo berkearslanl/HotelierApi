@@ -1,0 +1,417 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    @await Component.InvokeAsync("Head")
+</head>
+<body>
+    <div class="container-xxl bg-white p-0">
+        @await Component.InvokeAsync("Spinner")
+        @await Component.InvokeAsync("Header")
+        @await Component.InvokeAsync("SupportBreadcrumb")
+
+        <!-- ======================================================
+             HIZLI İLETİŞİM KARTLARI
+        ====================================================== -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="section-title text-center text-primary text-uppercase">Yardım & Destek</h6>
+                    <h1 class="mb-5"><span class="text-primary text-uppercase">Size </span>Nasıl Yardımcı Olabiliriz?</h1>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <!-- Telefon -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="bg-white border rounded p-4 h-100 d-flex flex-column align-items-center text-center shadow-sm">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mb-4"
+                                 style="width:70px; height:70px;">
+                                <i class="fa fa-phone-alt fa-2x text-white"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Telefon Desteği</h5>
+                            <p class="text-muted mb-3">7/24 rezervasyon ve genel destek hattımızdan bize ulaşabilirsiniz.</p>
+                            <a href="tel:+901234567890" class="btn btn-outline-primary rounded-0 mt-auto">
+                                +90 123 456 78 90
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- E-posta -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="bg-white border rounded p-4 h-100 d-flex flex-column align-items-center text-center shadow-sm">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mb-4"
+                                 style="width:70px; height:70px;">
+                                <i class="fa fa-envelope fa-2x text-white"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">E-posta Desteği</h5>
+                            <p class="text-muted mb-3">Sorularınızı e-posta yoluyla iletebilirsiniz. En geç 24 saat içinde yanıt veririz.</p>
+                            <a href="mailto:destek@hotelier.com" class="btn btn-outline-primary rounded-0 mt-auto">
+                                destek@hotelier.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Çalışma Saatleri -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="bg-white border rounded p-4 h-100 d-flex flex-column align-items-center text-center shadow-sm">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mb-4"
+                                 style="width:70px; height:70px;">
+                                <i class="fa fa-clock fa-2x text-white"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Çalışma Saatleri</h5>
+                            <p class="text-muted mb-2">Resepsiyon: <strong>7/24</strong></p>
+                            <p class="text-muted mb-2">Yönetim: <strong>09:00 – 18:00</strong></p>
+                            <p class="text-muted mb-3">Teknik Destek: <strong>08:00 – 22:00</strong></p>
+                            <span class="badge bg-success mt-auto px-3 py-2" style="font-size:0.85rem;">Şu an Açık</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================
+             SSS — SIK SORULAN SORULAR
+        ====================================================== -->
+        <div class="container-fluid bg-light py-5">
+            <div class="container">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="section-title text-center text-primary text-uppercase">SSS</h6>
+                    <h1 class="mb-5"><span class="text-primary text-uppercase">Sık Sorulan </span>Sorular</h1>
+                </div>
+
+                <div class="row g-5 align-items-start">
+                    <!-- Sol kolon: Accordion -->
+                    <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="accordion" id="faqAccordion">
+
+                            <!-- SSS 1 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm">
+                                <h2 class="accordion-header" id="faq1">
+                                    <button class="accordion-button fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse1"
+                                            aria-expanded="true" aria-controls="faqCollapse1">
+                                        <i class="fa fa-question-circle text-primary me-2"></i>
+                                        Rezervasyonumu nasıl iptal edebilirim?
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse1" class="accordion-collapse collapse show"
+                                     aria-labelledby="faq1" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Rezervasyonunuzu iptal etmek için lütfen en az <strong>48 saat öncesinden</strong>
+                                        resepsiyonumuzu arayın ya da destek hattımıza e-posta gönderin.
+                                        Check-in tarihine 24 saatten az kalan iptallerde ücret iadesi yapılmamaktadır.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SSS 2 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm">
+                                <h2 class="accordion-header" id="faq2">
+                                    <button class="accordion-button collapsed fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse2"
+                                            aria-expanded="false" aria-controls="faqCollapse2">
+                                        <i class="fa fa-question-circle text-primary me-2"></i>
+                                        Check-in ve check-out saatleri nedir?
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse2" class="accordion-collapse collapse"
+                                     aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Standart check-in saatimiz <strong>14:00</strong>, check-out saatimiz ise <strong>12:00</strong>'dir.
+                                        Erken check-in veya geç check-out talepleri için lütfen önceden bildirim yapınız.
+                                        Oda müsaitliğine göre ek ücret uygulanabilir.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SSS 3 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm">
+                                <h2 class="accordion-header" id="faq3">
+                                    <button class="accordion-button collapsed fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse3"
+                                            aria-expanded="false" aria-controls="faqCollapse3">
+                                        <i class="fa fa-question-circle text-primary me-2"></i>
+                                        Otel içinde ücretsiz Wi-Fi mevcut mu?
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse3" class="accordion-collapse collapse"
+                                     aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Evet, tüm ortak alanlarda ve odalarda <strong>ücretsiz yüksek hızlı Wi-Fi</strong> hizmeti sunulmaktadır.
+                                        Bağlantı bilgilerinizi check-in sırasında resepsiyondan alabilirsiniz.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SSS 4 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm">
+                                <h2 class="accordion-header" id="faq4">
+                                    <button class="accordion-button collapsed fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse4"
+                                            aria-expanded="false" aria-controls="faqCollapse4">
+                                        <i class="fa fa-question-circle text-primary me-2"></i>
+                                        Evcil hayvanlarla konaklama yapılabilir mi?
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse4" class="accordion-collapse collapse"
+                                     aria-labelledby="faq4" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Otelimiz, evcil hayvan dostu bir politika benimsemektedir.
+                                        Küçük ırk evcil hayvanlar (max. 10 kg) belirli odalarda kabul edilmektedir.
+                                        Rezervasyon sırasında önceden bilgi vermeniz gerekmektedir.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SSS 5 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm">
+                                <h2 class="accordion-header" id="faq5">
+                                    <button class="accordion-button collapsed fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse5"
+                                            aria-expanded="false" aria-controls="faqCollapse5">
+                                        <i class="fa fa-question-circle text-primary me-2"></i>
+                                        Otopark hizmeti sunuluyor mu?
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse5" class="accordion-collapse collapse"
+                                     aria-labelledby="faq5" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Otelimizde <strong>ücretsiz kapalı otopark</strong> bulunmaktadır.
+                                        Kapasitemiz sınırlı olduğundan, otopark rezervasyonu için lütfen
+                                        check-in öncesinde resepsiyonumuzu bilgilendirin.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SSS 6 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm">
+                                <h2 class="accordion-header" id="faq6">
+                                    <button class="accordion-button collapsed fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse6"
+                                            aria-expanded="false" aria-controls="faqCollapse6">
+                                        <i class="fa fa-question-circle text-primary me-2"></i>
+                                        Havalimanı transferi hizmeti var mı?
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse6" class="accordion-collapse collapse"
+                                     aria-labelledby="faq6" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Evet, önceden talep edilmesi durumunda <strong>ücretli havalimanı transfer</strong>
+                                        hizmeti sağlanmaktadır. Detaylı bilgi ve fiyat için lütfen resepsiyonumuzu arayın.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Sağ kolon: Destek özeti kartı -->
+                    <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="bg-dark text-white rounded p-5 h-100">
+                            <h4 class="text-primary fw-bold mb-4">Hızlı Destek</h4>
+                            <ul class="list-unstyled">
+                                <li class="d-flex align-items-start mb-4">
+                                    <i class="fa fa-check-circle text-primary me-3 mt-1 fa-lg"></i>
+                                    <span>Sorularınız için <strong>7/24</strong> resepsiyonumuz hizmetinizdedir.</span>
+                                </li>
+                                <li class="d-flex align-items-start mb-4">
+                                    <i class="fa fa-check-circle text-primary me-3 mt-1 fa-lg"></i>
+                                    <span>E-posta taleplerinize <strong>24 saat</strong> içinde dönüş sağlanır.</span>
+                                </li>
+                                <li class="d-flex align-items-start mb-4">
+                                    <i class="fa fa-check-circle text-primary me-3 mt-1 fa-lg"></i>
+                                    <span>Rezervasyon sorunlarınız için <strong>öncelikli destek</strong> hattımızı kullanabilirsiniz.</span>
+                                </li>
+                                <li class="d-flex align-items-start mb-4">
+                                    <i class="fa fa-check-circle text-primary me-3 mt-1 fa-lg"></i>
+                                    <span>Tüm şikayetleriniz en geç <strong>48 saat</strong> içinde çözüme kavuşturulur.</span>
+                                </li>
+                            </ul>
+                            <a href="/Contact/Index/" class="btn btn-primary w-100 rounded-0 mt-2">
+                                <i class="fa fa-envelope me-2"></i> İletişime Geç
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================
+             CANLI DESTEK — CHATBOT
+        ====================================================== -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="section-title text-center text-primary text-uppercase">Canlı Destek</h6>
+                    <h1 class="mb-5"><span class="text-primary text-uppercase">Yapay Zeka </span>Destekli Asistan</h1>
+                </div>
+
+                <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="col-lg-8">
+                        <div class="border border-2 border-primary rounded p-0 overflow-hidden"
+                             style="background: #f8f9fa;">
+
+                            <!-- Başlık Barı -->
+                            <div class="d-flex align-items-center px-4 py-3 bg-dark">
+                                <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-3"
+                                     style="width:40px; height:40px; flex-shrink:0;">
+                                    <i class="fa fa-robot text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="text-white mb-0 fw-bold">Hotelier Asistan</h6>
+                                    <small class="text-muted">Yapay zeka destekli destek botu</small>
+                                </div>
+                                <span class="ms-auto badge bg-success px-3 py-2" id="chatStatusBadge">
+                                    <i class="fa fa-circle me-1" style="font-size:0.6rem;"></i> Çevrimiçi
+                                </span>
+                            </div>
+
+                            <!-- Mesaj Alanı -->
+                            <div id="chatMessages"
+                                 style="height:360px; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px;">
+
+                                <!-- Karşılama mesajı -->
+                                <div class="d-flex align-items-start">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-3"
+                                         style="width:36px; height:36px; flex-shrink:0;">
+                                        <i class="fa fa-robot text-white" style="font-size:0.8rem;"></i>
+                                    </div>
+                                    <div class="bg-white rounded p-3 shadow-sm" style="max-width:75%;">
+                                        <p class="mb-0" style="font-size:0.9rem;">
+                                            Merhaba! Ben Hotelier'in dijital asistanıyım. 🏨<br>
+                                            Rezervasyon, oda bilgisi, fiyatlar ve otel hizmetleri hakkında size yardımcı olabilirim.
+                                        </p>
+                                        <small class="text-muted d-block mt-1" style="font-size:0.75rem;">Hotelier Bot</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Yazıyor göstergesi (gizli) -->
+                            <div id="typingIndicator" class="px-4 pb-2" style="display:none;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center"
+                                         style="width:28px; height:28px; flex-shrink:0;">
+                                        <i class="fa fa-robot text-white" style="font-size:0.65rem;"></i>
+                                    </div>
+                                    <div class="bg-white rounded px-3 py-2 shadow-sm">
+                                        <span class="text-muted" style="font-size:0.85rem;">
+                                            <span class="spinner-grow spinner-grow-sm text-primary me-1" style="width:6px;height:6px;"></span>
+                                            <span class="spinner-grow spinner-grow-sm text-primary me-1" style="width:6px;height:6px;animation-delay:0.2s;"></span>
+                                            <span class="spinner-grow spinner-grow-sm text-primary" style="width:6px;height:6px;animation-delay:0.4s;"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Input Alanı -->
+                            <div class="border-top px-4 py-3 bg-white d-flex gap-2">
+                                <input type="text"
+                                       id="chatInput"
+                                       class="form-control rounded-0"
+                                       placeholder="Mesajınızı yazın ve Enter'a basın..."
+                                       autocomplete="off" />
+                                <button id="chatSendBtn" class="btn btn-primary rounded-0 px-4">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <script>
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput    = document.getElementById('chatInput');
+            const sendBtn      = document.getElementById('chatSendBtn');
+            const typingIndicator = document.getElementById('typingIndicator');
+
+            function scrollToBottom() {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function appendMessage(text, sender) {
+                const isUser = sender === 'user';
+                const wrapper = document.createElement('div');
+                wrapper.className = 'd-flex align-items-start' + (isUser ? ' flex-row-reverse' : '');
+
+                const avatar = document.createElement('div');
+                avatar.className = 'rounded-circle d-flex align-items-center justify-content-center ' +
+                    (isUser ? 'ms-3 bg-secondary' : 'me-3 bg-primary');
+                avatar.style.cssText = 'width:36px;height:36px;flex-shrink:0;';
+                avatar.innerHTML = isUser
+                    ? '<i class="fa fa-user text-white" style="font-size:0.8rem;"></i>'
+                    : '<i class="fa fa-robot text-white" style="font-size:0.8rem;"></i>';
+
+                const bubble = document.createElement('div');
+                bubble.className = 'rounded p-3 shadow-sm';
+                bubble.style.cssText = 'max-width:75%;font-size:0.9rem;';
+                bubble.style.background = isUser ? '#0d6efd' : '#ffffff';
+                bubble.style.color      = isUser ? '#ffffff' : '#333333';
+
+                const p = document.createElement('p');
+                p.className = 'mb-0';
+                p.textContent = text;
+
+                const small = document.createElement('small');
+                small.className = 'd-block mt-1';
+                small.style.fontSize = '0.75rem';
+                small.style.opacity  = '0.7';
+                small.textContent    = isUser ? 'Siz' : 'Hotelier Bot';
+
+                bubble.appendChild(p);
+                bubble.appendChild(small);
+                wrapper.appendChild(avatar);
+                wrapper.appendChild(bubble);
+                chatMessages.appendChild(wrapper);
+                scrollToBottom();
+            }
+
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+
+                appendMessage(message, 'user');
+                chatInput.value = '';
+                sendBtn.disabled = true;
+                chatInput.disabled = true;
+                typingIndicator.style.display = 'block';
+                scrollToBottom();
+
+                try {
+                    const response = await fetch('/ChatBot/SendMessage', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: message })
+                    });
+                    const data = await response.json();
+                    typingIndicator.style.display = 'none';
+                    appendMessage(data.reply, 'bot');
+                } catch (e) {
+                    typingIndicator.style.display = 'none';
+                    appendMessage('Bağlantı hatası oluştu. Lütfen tekrar deneyin.', 'bot');
+                } finally {
+                    sendBtn.disabled = false;
+                    chatInput.disabled = false;
+                    chatInput.focus();
+                }
+            }
+
+            sendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+        </script>
+
+        @await Html.PartialAsync("_NewsletterPartial")
+        @await Component.InvokeAsync("Footer")
+    </div>
+    @await Component.InvokeAsync("Scripts")
+</body>
+</html>

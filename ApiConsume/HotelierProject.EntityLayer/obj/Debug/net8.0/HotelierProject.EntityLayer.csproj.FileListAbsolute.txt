@@ -1,0 +1,12 @@
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\bin\Debug\net8.0\HotelierProject.EntityLayer.deps.json
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\bin\Debug\net8.0\HotelierProject.EntityLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\bin\Debug\net8.0\HotelierProject.EntityLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.AssemblyInfoInputs.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.AssemblyInfo.cs
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.csproj.CoreCompileInputs.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\refint\HotelierProject.EntityLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\ref\HotelierProject.EntityLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.EntityLayer\obj\Debug\net8.0\HotelierProject.EntityLayer.csproj.AssemblyReference.cache

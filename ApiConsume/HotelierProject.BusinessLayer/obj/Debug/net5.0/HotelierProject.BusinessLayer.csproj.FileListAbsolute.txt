@@ -1,0 +1,11 @@
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\bin\Debug\net5.0\HotelierProject.BusinessLayer.deps.json
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\bin\Debug\net5.0\HotelierProject.BusinessLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\bin\Debug\net5.0\HotelierProject.BusinessLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\HotelierProject.BusinessLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\HotelierProject.BusinessLayer.AssemblyInfoInputs.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\HotelierProject.BusinessLayer.AssemblyInfo.cs
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\HotelierProject.BusinessLayer.csproj.CoreCompileInputs.cache
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\HotelierProject.BusinessLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\refint\HotelierProject.BusinessLayer.dll
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\HotelierProject.BusinessLayer.pdb
+C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\Udemy - Api, Rapid Api Otel\Hotelier\ApiConsume\HotelierProject.BusinessLayer\obj\Debug\net5.0\ref\HotelierProject.BusinessLayer.dll

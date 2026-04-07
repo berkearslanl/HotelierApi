@@ -1,0 +1,101 @@
+@model List<ResultTestimonialDto>
+
+<!-- Stats Bar Start -->
+<div class="container-fluid bg-dark py-4 mb-2">
+    <div class="container">
+        <div class="row text-center text-white g-4">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <i class="fa fa-comments fa-2x text-primary"></i>
+                    <div class="text-start">
+                        <h4 class="mb-0 fw-bold" style="color:#fff;">@Model.Count</h4>
+                        <small class="text-white-50">Müşteri Yorumu</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <i class="fa fa-envelope fa-2x text-primary"></i>
+                    <div class="text-start">
+                        <h4 class="mb-0 fw-bold" style="color:#fff;">@ViewBag.SubscribeCount</h4>
+                        <small class="text-white-50">Bülten Abonesi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <i class="fa fa-star fa-2x text-primary"></i>
+                    <div class="text-start">
+                        <h4 class="mb-0 fw-bold" style="color:#fff;">5.0</h4>
+                        <small class="text-white-50">Ortalama Puan</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Stats Bar End -->
+
+<!-- Comments Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title text-center text-primary text-uppercase">Müşteri Yorumları</h6>
+            <h1 class="mb-5"><span class="text-primary text-uppercase">Misafirlerimiz </span>Ne Diyor?</h1>
+        </div>
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <div class="text-center py-5">
+                <i class="fa fa-comment-slash fa-4x text-muted mb-3"></i>
+                <p class="text-muted fs-5">Henüz yorum bulunmuyor.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var x in Model)
+                {
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="bg-white shadow rounded p-4 h-100 d-flex flex-column position-relative">
+
+                            <!-- Tırnak ikonu -->
+                            <i class="fa fa-quote-left fa-2x text-primary mb-3"></i>
+
+                            <!-- Yıldızlar -->
+                            <div class="mb-3">
+                                <small class="fa fa-star text-primary"></small>
+                                <small class="fa fa-star text-primary"></small>
+                                <small class="fa fa-star text-primary"></small>
+                                <small class="fa fa-star text-primary"></small>
+                                <small class="fa fa-star text-primary"></small>
+                            </div>
+
+                            <!-- Yorum metni -->
+                            <p class="text-body mb-4 flex-grow-1" style="font-style: italic; line-height: 1.7;">
+                                "@x.Description"
+                            </p>
+
+                            <!-- Kullanıcı bilgisi -->
+                            <div class="d-flex align-items-center border-top pt-3">
+                                <img src="@x.Image"
+                                     onerror="this.src='/hotel-html-template/img/testimonial-1.jpg'"
+                                     class="rounded-circle me-3"
+                                     style="width: 50px; height: 50px; object-fit: cover;"
+                                     alt="@x.Name">
+                                <div>
+                                    <h6 class="fw-bold mb-0">@x.Name</h6>
+                                    <small class="text-primary">@x.Title</small>
+                                </div>
+                            </div>
+
+                            <!-- Sağ alt tırnak -->
+                            <i class="fa fa-quote-right fa-2x text-primary position-absolute end-0 bottom-0 me-3 mb-3" style="opacity: 0.15;"></i>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+<!-- Comments End -->

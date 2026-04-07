@@ -1,0 +1,98 @@
+@model UpdateAppUserDto
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="fa fa-user-edit text-primary mr-2"></i>Kullanıcı Düzenle</h4>
+    <a href="/AdminUser/Index" class="btn btn-sm btn-outline-secondary">
+        <i class="fa fa-arrow-left mr-1"></i> Geri Dön
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="UpdateUser" asp-controller="AdminUser" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div class="row">
+
+                <!-- Kişisel Bilgiler -->
+                <div class="col-12 mb-3">
+                    <h6 class="text-primary font-weight-bold border-bottom pb-2">
+                        <i class="fa fa-user mr-1"></i> Kişisel Bilgiler
+                    </h6>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Ad</label>
+                    <input asp-for="Name" class="form-control" placeholder="Adı giriniz" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Soyad</label>
+                    <input asp-for="Surname" class="form-control" placeholder="Soyadı giriniz" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Cinsiyet</label>
+                    <select asp-for="Gender" class="form-control">
+                        <option value="">Seçiniz</option>
+                        <option value="Erkek">Erkek</option>
+                        <option value="Kadın">Kadın</option>
+                        <option value="Belirtmek İstemiyorum">Belirtmek İstemiyorum</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Şehir</label>
+                    <input asp-for="City" class="form-control" placeholder="Şehir giriniz" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Ülke</label>
+                    <input asp-for="Country" class="form-control" placeholder="Ülke giriniz" />
+                </div>
+
+                <!-- Hesap Bilgileri -->
+                <div class="col-12 mb-3 mt-2">
+                    <h6 class="text-primary font-weight-bold border-bottom pb-2">
+                        <i class="fa fa-lock mr-1"></i> Hesap Bilgileri
+                    </h6>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Kullanıcı Adı</label>
+                    <input asp-for="UserName" class="form-control" placeholder="Kullanıcı adı giriniz" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">E-posta</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="E-posta giriniz" />
+                </div>
+
+                <!-- Çalışma Bilgileri -->
+                <div class="col-12 mb-3 mt-2">
+                    <h6 class="text-primary font-weight-bold border-bottom pb-2">
+                        <i class="fa fa-briefcase mr-1"></i> Çalışma Bilgileri
+                    </h6>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Departman</label>
+                    <input asp-for="WorkDepartment" class="form-control" placeholder="Departman giriniz" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Çalışma Lokasyonu ID</label>
+                    <input asp-for="WorkLocationId" type="number" class="form-control" placeholder="Lokasyon ID giriniz" />
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fa fa-save mr-1"></i> Güncelle
+                    </button>
+                    <a href="/AdminUser/Index" class="btn btn-outline-secondary ml-2">
+                        <i class="fa fa-times mr-1"></i> İptal
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

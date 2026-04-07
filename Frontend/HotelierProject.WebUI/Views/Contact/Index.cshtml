@@ -1,0 +1,23 @@
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    @await Component.InvokeAsync("Head")
+</head>
+<body>
+    <div class="container-xxl bg-white p-0">
+        @await Component.InvokeAsync("Spinner")
+        @await Component.InvokeAsync("Header")
+        @await Component.InvokeAsync("ContactBreadcrumb")
+        @await Html.PartialAsync("_ContactContentPartial", new CreateContactDto())
+
+        @await Html.PartialAsync("_NewsletterPartial")
+        @await Component.InvokeAsync("Footer")
+    </div>
+    @await Component.InvokeAsync("Scripts")
+</body>
+</html>

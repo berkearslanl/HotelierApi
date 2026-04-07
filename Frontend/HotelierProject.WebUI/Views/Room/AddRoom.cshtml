@@ -1,0 +1,38 @@
+@model CreateRoomDto
+@{
+    ViewData["Title"] = "Oda Ekle";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <label>Oda Numarası</label>
+    <input type="text" asp-for="RoomNumber" class="form-control" />
+    <span asp-validation-for="RoomNumber" class="text-danger"></span>
+    <br />
+    <label>Oda Başlığı</label>
+    <input type="text" asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+    <br />
+    <label>Fiyat (₺)</label>
+    <input type="number" asp-for="Price" class="form-control" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+    <br />
+    <label>Kapak Görseli URL</label>
+    <input type="text" asp-for="RoomCoverImage" class="form-control" />
+    <br />
+    <label>Yatak Sayısı</label>
+    <input type="number" asp-for="BedCount" class="form-control" />
+    <span asp-validation-for="BedCount" class="text-danger"></span>
+    <br />
+    <label>Banyo Sayısı</label>
+    <input type="number" asp-for="BathCount" class="form-control" />
+    <span asp-validation-for="BathCount" class="text-danger"></span>
+    <br />
+    <label>Wifi</label>
+    <input type="text" asp-for="Wifi" class="form-control" />
+    <br />
+    <label>Açıklama</label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <br />
+    <button class="btn mb-1 btn-rounded btn-outline-success" type="submit">Oda Ekle</button>
+</form>

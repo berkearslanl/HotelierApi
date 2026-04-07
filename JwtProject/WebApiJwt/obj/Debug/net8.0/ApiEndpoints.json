@@ -1,0 +1,63 @@
+[
+  {
+    "ContainingType": "WebApiJwt.Controllers.ValuesController",
+    "Method": "AdminTokenKullan",
+    "RelativePath": "api/Values/AdminTokenKullan",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApiJwt.Controllers.ValuesController",
+    "Method": "AdminTokenOlustur",
+    "RelativePath": "api/Values/AdminTokenOlustur",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApiJwt.Controllers.ValuesController",
+    "Method": "TokenKullan",
+    "RelativePath": "api/Values/TokenKullan",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApiJwt.Controllers.ValuesController",
+    "Method": "TokenOlustur",
+    "RelativePath": "api/Values/TokenOlustur",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApiJwt.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApiJwt.WeatherForecast, WebApiJwt, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

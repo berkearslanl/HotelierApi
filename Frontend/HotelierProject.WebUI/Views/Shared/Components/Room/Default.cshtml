@@ -1,0 +1,73 @@
+@model List<ResultRoomDto>
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title text-center text-primary text-uppercase">Odalarımız</h6>
+            <h1 class="mb-5"><span class="text-primary text-uppercase">Odalarımızı </span>Keşfedin</h1>
+        </div>
+        <div class="row g-4 align-items-stretch" id="roomContainer">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var x = Model[i];
+                <div class="col-lg-4 col-md-6 wow fadeInUp room-card @(i >= 3 ? "extra-room" : "")"
+                     data-wow-delay="0.1s"
+                     style="@(i >= 3 ? "display:none;" : "")">
+                    <div class="room-item shadow rounded overflow-hidden d-flex flex-column h-100">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" style="height:220px; object-fit:cover;" src="@x.RoomCoverImage" alt="">
+                            <small class="position-absolute start-0 top-100 translate-middle-y bg-primary text-white rounded py-1 px-3 ms-4">@x.Price ₺ / Gece</small>
+                        </div>
+                        <div class="p-4 mt-2 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="mb-0 me-2" style="flex:1;">@x.Title</h5>
+                                <div class="d-flex flex-wrap justify-content-end" style="min-width:80px;">
+                                    <small class="fa fa-star text-primary"></small>
+                                    <small class="fa fa-star text-primary"></small>
+                                    <small class="fa fa-star text-primary"></small>
+                                    <small class="fa fa-star text-primary"></small>
+                                    <small class="fa fa-star text-primary"></small>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <small class="border-end me-3 pe-3"><i class="fa fa-bed text-primary me-2"></i>@x.BedCount Yatak</small>
+                                <small class="border-end me-3 pe-3"><i class="fa fa-bath text-primary me-2"></i>@x.BathCount Banyo</small>
+                                <small><i class="fa fa-wifi text-primary me-2"></i>Wifi: @x.Wifi</small>
+                            </div>
+                            <p class="text-body mb-3 flex-grow-1">@x.Description</p>
+                            <div class="d-flex justify-content-between">
+                                <a class="btn btn-sm btn-primary rounded py-2 px-4" href="">Detaylar</a>
+                                <a class="btn btn-sm btn-dark rounded py-2 px-4" href="/Booking/Index">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.Count > 3)
+        {
+            <div class="text-center mt-4">
+                <button id="toggleRoomsBtn" class="btn btn-primary py-3 px-5" onclick="toggleRooms()">
+                    Tüm Odaları Gör <i class="fa fa-chevron-down ms-2"></i>
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function toggleRooms() {
+        var extraRooms = document.querySelectorAll('.extra-room');
+        var btn = document.getElementById('toggleRoomsBtn');
+        var isHidden = extraRooms[0].style.display === 'none';
+
+        extraRooms.forEach(function (room) {
+            room.style.display = isHidden ? 'block' : 'none';
+        });
+
+        btn.innerHTML = isHidden
+            ? 'Daha Az Göster <i class="fa fa-chevron-up ms-2"></i>'
+            : 'Tüm Odaları Gör <i class="fa fa-chevron-down ms-2"></i>';
+    }
+</script>
+<!-- Room End -->

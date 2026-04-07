@@ -1,0 +1,30 @@
+@model CreateAboutDto
+@{
+    ViewData["Title"] = "Hakkımızda Ekle";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <label>1. Başlık</label>
+    <input type="text" asp-for="Title1" class="form-control" />
+    <span asp-validation-for="Title1" class="text-danger"></span>
+    <br />
+    <label>2. Başlık</label>
+    <input type="text" asp-for="Title2" class="form-control" />
+    <span asp-validation-for="Title2" class="text-danger"></span>
+    <br />
+    <label>İçerik</label>
+    <textarea asp-for="Content" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Content" class="text-danger"></span>
+    <br />
+    <label>Oda Sayısı</label>
+    <input type="number" asp-for="RoomCount" class="form-control" />
+    <br />
+    <label>Personel Sayısı</label>
+    <input type="number" asp-for="StaffCount" class="form-control" />
+    <br />
+    <label>Müşteri Sayısı</label>
+    <input type="number" asp-for="CustomerCount" class="form-control" />
+    <br />
+    <button class="btn mb-1 btn-rounded btn-outline-success" type="submit">Kayıt Ekle</button>
+</form>

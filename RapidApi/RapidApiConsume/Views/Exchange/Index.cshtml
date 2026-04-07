@@ -1,0 +1,548 @@
+﻿@model List<ExchangeViewModel.Exchange_Rates>
+@{
+    Layout = null;
+    ViewData["Title"] = "Döviz Kurları";
+    var now = DateTime.Now;
+}
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Döviz Kurları — TRY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #f5f4f0;
+            --surface:  #ffffff;
+            --border:   #e2e0d8;
+            --dark:     #0d0d0d;
+            --mid:      #5a5955;
+            --faint:    #b0ae a8;
+            --green:    #1a7a4a;
+            --green-bg: #eef7f2;
+            --red:      #b83232;
+            --red-bg:   #fdf0f0;
+            --accent:   #1a1a1a;
+            --tag-bg:   #ebebea;
+            --font-head: 'Syne', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            font-family: var(--font-body);
+            min-height: 100vh;
+        }
+
+        /* ─── LAYOUT ─── */
+        .page-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 32px 80px;
+        }
+
+        /* ─── HEADER ─── */
+        .header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 56px 0 40px;
+            border-bottom: 2px solid var(--dark);
+            margin-bottom: 40px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-left {}
+
+        .header-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 10px;
+        }
+
+        .header-title {
+            font-family: var(--font-head);
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            color: var(--dark);
+        }
+
+        .header-title span {
+            display: inline-block;
+            background: var(--dark);
+            color: var(--bg);
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 0.55em;
+            letter-spacing: -1px;
+            vertical-align: middle;
+            margin-left: 8px;
+            font-weight: 700;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-date {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--mid);
+            line-height: 1.8;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ─── CONTROLS ─── */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 320px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 12px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--mid);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px 10px 36px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--dark);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .search-input::placeholder { color: #b0ae a8; }
+        .search-input:focus { border-color: var(--dark); }
+
+        .filter-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .filter-tab {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border: none;
+            background: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--mid);
+            transition: all .18s;
+            text-transform: uppercase;
+        }
+
+        .filter-tab.active {
+            background: var(--dark);
+            color: var(--bg);
+        }
+
+        .count-pill {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--mid);
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 14px;
+        }
+
+        .count-pill strong { color: var(--dark); }
+
+        /* ─── TABLE ─── */
+        .table-wrap {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .table-head {
+            display: grid;
+            grid-template-columns: 48px 1fr 1fr 160px;
+            padding: 14px 24px;
+            background: var(--tag-bg);
+            border-bottom: 1.5px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--mid);
+        }
+
+        .table-head .th-rate { text-align: right; }
+        .table-head .th-bar  { padding-left: 20px; }
+
+        .table-body {}
+
+        .rate-row {
+            display: grid;
+            grid-template-columns: 48px 1fr 1fr 160px;
+            align-items: center;
+            padding: 15px 24px;
+            border-bottom: 1px solid var(--border);
+            transition: background .15s;
+            animation: fadeIn .3s ease both;
+            cursor: default;
+        }
+
+        .rate-row:last-child { border-bottom: none; }
+
+        .rate-row:hover { background: var(--bg); }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-8px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        /* col 1 – flag/icon */
+        .col-flag {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* col 2 – currency info */
+        .col-info {}
+
+        .currency-code {
+            font-family: var(--font-head);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--dark);
+        }
+
+        .currency-name {
+            font-size: 11px;
+            color: var(--mid);
+            margin-top: 1px;
+            font-weight: 300;
+        }
+
+        /* col 3 – rate value */
+        .col-rate { text-align: right; }
+
+        .rate-value {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .rate-unit {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--mid);
+            margin-top: 1px;
+        }
+
+        /* col 4 – bar */
+        .col-bar { padding-left: 20px; }
+
+        .bar-bg {
+            background: var(--tag-bg);
+            border-radius: 100px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: var(--dark);
+            transition: width .6s ease;
+        }
+
+        /* ─── EMPTY ─── */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 60px;
+            color: var(--mid);
+        }
+
+        .empty-state.visible { display: block; }
+
+        .empty-state p {
+            font-family: var(--font-head);
+            font-size: 20px;
+            font-style: italic;
+        }
+
+        /* ─── FOOTER ─── */
+        .page-footer {
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-note {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--mid);
+            text-transform: uppercase;
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        /* ─── RESPONSIVE ─── */
+        @@media (max-width: 640px) {
+            .page-wrap { padding: 0 16px 60px; }
+            .table-head, .rate-row { grid-template-columns: 36px 1fr 1fr; }
+            .table-head .th-bar, .col-bar { display: none; }
+            .header-title { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <p class="header-eyebrow">Booking.com · RapidAPI · Anlık Veri</p>
+            <h1 class="header-title">
+                Döviz Kurları
+                <span>TRY</span>
+            </h1>
+        </div>
+        <div class="header-right">
+            <div class="header-date">
+                <span class="live-dot"></span>Canlı
+            </div>
+            <div class="header-date">@now.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("tr-TR"))</div>
+            <div class="header-date">@now.ToString("HH:mm")</div>
+        </div>
+    </header>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="searchInput" class="search-input" type="text" placeholder="Para birimi ara… (USD, EUR…)" />
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Tümü</button>
+            <button class="filter-tab" data-filter="major">Majör</button>
+        </div>
+
+        <div class="count-pill">
+            <strong id="visibleCount">@(Model?.Count ?? 0)</strong> / @(Model?.Count ?? 0) kur
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+        <div class="table-head">
+            <span></span>
+            <span>Para Birimi</span>
+            <span class="th-rate">Alış Kuru (TRY)</span>
+            <span class="th-bar">Göreli Değer</span>
+        </div>
+
+        <div class="table-body" id="tableBody">
+            @if (Model != null && Model.Count > 0)
+            {
+                @* max değer için bar hesabı *@
+                var maxRate = Model
+                    .Where(x => double.TryParse(x.exchange_rate_buy?.Replace(",", "."),
+                                System.Globalization.NumberStyles.Any,
+                                System.Globalization.CultureInfo.InvariantCulture, out _))
+                    .Select(x => double.Parse(x.exchange_rate_buy.Replace(",", "."),
+                                System.Globalization.CultureInfo.InvariantCulture))
+                    .DefaultIfEmpty(1)
+                    .Max();
+
+                var majorCurrencies = new HashSet<string> { "USD", "EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "CNY", "AED", "SAR" };
+
+                var flags = new Dictionary<string, string> {
+                    {"USD","🇺🇸"},{"EUR","🇪🇺"},{"GBP","🇬🇧"},{"JPY","🇯🇵"},
+                    {"CHF","🇨🇭"},{"AUD","🇦🇺"},{"CAD","🇨🇦"},{"CNY","🇨🇳"},
+                    {"AED","🇦🇪"},{"SAR","🇸🇦"},{"RUB","🇷🇺"},{"KWD","🇰🇼"},
+                    {"QAR","🇶🇦"},{"SEK","🇸🇪"},{"NOK","🇳🇴"},{"DKK","🇩🇰"},
+                    {"PLN","🇵🇱"},{"CZK","🇨🇿"},{"HUF","🇭🇺"},{"RON","🇷🇴"},
+                    {"BGN","🇧🇬"},{"HRK","🇭🇷"},{"INR","🇮🇳"},{"KRW","🇰🇷"},
+                    {"MXN","🇲🇽"},{"BRL","🇧🇷"},{"ZAR","🇿🇦"},{"SGD","🇸🇬"},
+                    {"HKD","🇭🇰"},{"NZD","🇳🇿"},{"MYR","🇲🇾"},{"THB","🇹🇭"},
+                    {"IDR","🇮🇩"},{"PHP","🇵🇭"},{"TWD","🇹🇼"},{"VND","🇻🇳"},
+                    {"BHD","🇧🇭"},{"OMR","🇴🇲"},{"JOD","🇯🇴"},{"EGP","🇪🇬"},
+                    {"MAD","🇲🇦"},{"DZD","🇩🇿"},{"TND","🇹🇳"},{"GEL","🇬🇪"},
+                    {"UAH","🇺🇦"},{"AMD","🇦🇲"},{"AZN","🇦🇿"},{"KZT","🇰🇿"},
+                };
+
+                var currencyNames = new Dictionary<string, string> {
+                    {"USD","Amerikan Doları"},{"EUR","Euro"},{"GBP","İngiliz Sterlini"},
+                    {"JPY","Japon Yeni"},{"CHF","İsviçre Frangı"},{"AUD","Avustralya Doları"},
+                    {"CAD","Kanada Doları"},{"CNY","Çin Yuanı"},{"AED","BAE Dirhemi"},
+                    {"SAR","Suudi Riyali"},{"RUB","Rus Rublesi"},{"KWD","Kuveyt Dinarı"},
+                    {"QAR","Katar Riyali"},{"SEK","İsveç Kronası"},{"NOK","Norveç Kronası"},
+                    {"DKK","Danimarka Kronası"},{"PLN","Polonya Zlotısı"},{"CZK","Çek Korunası"},
+                    {"HUF","Macar Forinti"},{"INR","Hint Rupisi"},{"KRW","Güney Kore Wonu"},
+                    {"MXN","Meksika Pesosu"},{"BRL","Brezilya Reali"},{"ZAR","Güney Afrika Randı"},
+                    {"SGD","Singapur Doları"},{"HKD","Hong Kong Doları"},{"NZD","Yeni Zelanda Doları"},
+                };
+
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var rate    = Model[i];
+                    var code    = rate.currency ?? "—";
+                    var buyRaw  = rate.exchange_rate_buy ?? "—";
+                    var flag    = flags.ContainsKey(code) ? flags[code] : "🏳";
+                    var name    = currencyNames.ContainsKey(code) ? currencyNames[code] : code;
+                    var isMajor = majorCurrencies.Contains(code);
+
+                    double rateVal = 0;
+                    bool parsed = double.TryParse(buyRaw.Replace(",", "."),
+                        System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture, out rateVal);
+
+                    var pct = parsed && maxRate > 0 ? (int)(rateVal / maxRate * 100) : 0;
+
+                    <div class="rate-row"
+                         data-currency="@code.ToLower()"
+                         data-major="@isMajor.ToString().ToLower()"
+                         style="animation-delay: @(i * 18)ms">
+
+                        <div class="col-flag">@flag</div>
+
+                        <div class="col-info">
+                            <div class="currency-code">@code</div>
+                            <div class="currency-name">@name</div>
+                        </div>
+
+                        <div class="col-rate">
+                            <div class="rate-value">@buyRaw</div>
+                            <div class="rate-unit">TRY</div>
+                        </div>
+
+                        <div class="col-bar">
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: @pct%"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- EMPTY -->
+    <div class="empty-state" id="emptyState">
+        <p>Sonuç bulunamadı.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="page-footer">
+        <span class="footer-note">Kaynak: Booking.com · RapidAPI</span>
+        <span class="footer-note">Baz para birimi: TRY</span>
+    </div>
+
+</div>
+
+<script>
+    const searchInput  = document.getElementById('searchInput');
+    const visibleCount = document.getElementById('visibleCount');
+    const emptyState   = document.getElementById('emptyState');
+    const filterTabs   = document.querySelectorAll('.filter-tab');
+    const rows         = document.querySelectorAll('.rate-row');
+
+    let activeFilter = 'all';
+    let searchQuery  = '';
+
+    searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value.trim().toLowerCase();
+        applyFilters();
+    });
+
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            filterTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            activeFilter = tab.dataset.filter;
+            applyFilters();
+        });
+    });
+
+    function applyFilters() {
+        let count = 0;
+        rows.forEach(row => {
+            const code    = row.dataset.currency;
+            const isMajor = row.dataset.major === 'true';
+            const matchSearch = !searchQuery || code.includes(searchQuery);
+            const matchFilter = activeFilter === 'all' || (activeFilter === 'major' && isMajor);
+
+            const show = matchSearch && matchFilter;
+            row.style.display = show ? '' : 'none';
+            if (show) count++;
+        });
+
+        visibleCount.textContent = count;
+        emptyState.classList.toggle('visible', count === 0);
+    }
+</script>
+</body>
+</html>

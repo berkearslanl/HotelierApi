@@ -1,0 +1,88 @@
+@model List<ResultBookingDto>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+@{
+    string spanClass = "";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="fa fa-calendar-check-o text-primary mr-2"></i>Rezervasyon Listesi</h4>
+    <div>
+        <span class="badge badge-primary badge-pill mr-3" style="font-size:14px;">@Model.Count rezervasyon</span>
+        <a href="/BookingAdmin/AddBooking/" class="btn btn-primary btn-sm">
+            <i class="fa fa-plus mr-1"></i> Yeni Rezervasyon Oluştur
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="thead-light">
+                <tr>
+                    <th>#</th>
+                    <th>Misafir</th>
+                    <th>Giriş Tarihi</th>
+                    <th>Çıkış Tarihi</th>
+                    <th>Durum</th>
+                    <th class="text-center">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    if (x.Status == "Onay Bekliyor")
+                    {
+                        spanClass = "badge badge-primary px-2";
+                    }
+                    if (x.Status == "Onaylandı")
+                    {
+                        spanClass = "badge badge-success px-2";
+                    }
+                    if (x.Status == "İptal Edildi")
+                    {
+                        spanClass = "badge badge-danger px-2";
+                    }
+                    <tr>
+                        <td class="align-middle text-muted">@x.BookingId</td>
+                        <td class="align-middle">@x.Name</td>
+                        <td class="align-middle">@x.CheckIn.ToString("dd MMM yyyy")</td>
+                        <td class="align-middle">@x.CheckOut.ToString("dd MMM yyyy")</td>
+                        <td class="align-middle"><span class="@spanClass">@x.Status</span></td>
+                        <td class="align-middle text-center">
+                            @if (x.Status == "Onay Bekliyor")
+                            {
+                                <a href="/BookingAdmin/BookingStatusApproved/@x.BookingId/" class="btn btn-sm btn-success mr-1">
+                                    <i class="fa fa-check"></i> Onayla
+                                </a>
+                            }
+                            @if (x.Status == "Onaylandı")
+                            {
+                                <a href="/BookingAdmin/BookingStatusCancelled/@x.BookingId/" class="btn btn-sm btn-danger mr-1">
+                                    <i class="fa fa-times"></i> İptal Et
+                                </a>
+                            }
+                            @if (x.Status == "İptal Edildi")
+                            {
+                                <a href="/BookingAdmin/BookingStatusApproved/@x.BookingId/" class="btn btn-sm btn-success mr-1">
+                                    <i class="fa fa-check"></i> Onayla
+                                </a>
+                                <a href="/BookingAdmin/BookingStatusWaiting/@x.BookingId/" class="btn btn-sm btn-warning mr-1">
+                                    <i class="fa fa-clock-o"></i> Beklet
+                                </a>
+                            }
+                            <a href="/BookingAdmin/UpdateBooking/@x.BookingId/" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fa fa-edit"></i> Güncelle
+                            </a>
+                            <a href="/BookingAdmin/DeleteBooking/@x.BookingId/" class="btn btn-sm btn-outline-danger">
+                                <i class="fa fa-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

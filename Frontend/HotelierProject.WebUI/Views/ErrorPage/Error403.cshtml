@@ -1,0 +1,76 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>403 - Erişim Engellendi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+        .error-container {
+            max-width: 600px;
+            padding: 40px;
+        }
+        .error-code {
+            font-size: 160px;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+        }
+        .error-title {
+            font-size: 28px;
+            font-weight: 500;
+            margin: 10px 0 15px;
+        }
+        .error-desc {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.85;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        .btn-home {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #fff;
+            color: #f57c00;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .icon { font-size: 60px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="icon">🚫</div>
+        <div class="error-code">403</div>
+        <div class="error-title">Erişim Engellendi</div>
+        <div class="error-desc">
+            Bu sayfaya erişim izniniz bulunmuyor.
+            Eğer bu bir hata olduğunu düşünüyorsanız lütfen yönetici ile iletişime geçin.
+        </div>
+        <a href="/Main/Index/" class="btn-home">Ana Sayfaya Dön</a>
+    </div>
+</body>
+</html>

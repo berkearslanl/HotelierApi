@@ -1,0 +1,149 @@
+@model HotelierProject.WebUI.Dtos.BookingDtos.UpdateBookingDto
+@{
+    ViewData["Title"] = "Rezervasyon Güncelle";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="fa fa-calendar-check-o text-primary mr-2"></i>Rezervasyon Güncelle</h4>
+    <a href="/BookingAdmin/Index/" class="btn btn-secondary btn-sm">
+        <i class="fa fa-arrow-left mr-1"></i> Geri Dön
+    </a>
+</div>
+
+<form method="post" asp-action="UpdateBooking" asp-controller="BookingAdmin">
+    <input type="hidden" asp-for="BookingId" />
+
+    <div class="row">
+
+        <!-- Sol: Misafir Bilgileri -->
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <i class="fa fa-user mr-1"></i> Misafir Bilgileri
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Ad Soyad</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                            </div>
+                            <input type="text" class="form-control" asp-for="Name" placeholder="Misafir adı soyadı" />
+                        </div>
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold">E-Posta</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                            </div>
+                            <input type="email" class="form-control" asp-for="Mail" placeholder="E-posta adresi" />
+                        </div>
+                        <span asp-validation-for="Mail" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Özel İstek -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <i class="fa fa-comment mr-1"></i> Özel İstek
+                </div>
+                <div class="card-body">
+                    <div class="form-group mb-0">
+                        <textarea class="form-control" asp-for="SpecialRequest" rows="4"
+                                  placeholder="Misafirin özel isteği varsa buraya giriniz..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ: Rezervasyon Detayları -->
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <i class="fa fa-calendar mr-1"></i> Rezervasyon Detayları
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Giriş Tarihi</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-sign-in"></i></span>
+                            </div>
+                            <input type="date" class="form-control" asp-for="CheckIn" />
+                        </div>
+                        <span asp-validation-for="CheckIn" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Çıkış Tarihi</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-sign-out"></i></span>
+                            </div>
+                            <input type="date" class="form-control" asp-for="CheckOut" />
+                        </div>
+                        <span asp-validation-for="CheckOut" class="text-danger small"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label class="font-weight-bold">Yetişkin</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-male"></i></span>
+                                </div>
+                                <input type="number" min="1" class="form-control" asp-for="AdultCount" />
+                            </div>
+                            <span asp-validation-for="AdultCount" class="text-danger small"></span>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label class="font-weight-bold">Çocuk</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-child"></i></span>
+                                </div>
+                                <input type="number" min="0" class="form-control" asp-for="ChildCount" />
+                            </div>
+                            <span asp-validation-for="ChildCount" class="text-danger small"></span>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label class="font-weight-bold">Oda</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-bed"></i></span>
+                                </div>
+                                <input type="number" min="1" class="form-control" asp-for="RoomCount" />
+                            </div>
+                            <span asp-validation-for="RoomCount" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold">Durum</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-info-circle"></i></span>
+                            </div>
+                            <select class="form-control" asp-for="Status">
+                                <option value="Onay Bekliyor">Onay Bekliyor</option>
+                                <option value="Onaylandı">Onaylandı</option>
+                                <option value="İptal Edildi">İptal Edildi</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-end">
+        <a href="/BookingAdmin/Index/" class="btn btn-secondary mr-2">
+            <i class="fa fa-times mr-1"></i> İptal
+        </a>
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="fa fa-save mr-1"></i> Güncelle
+        </button>
+    </div>
+</form>
